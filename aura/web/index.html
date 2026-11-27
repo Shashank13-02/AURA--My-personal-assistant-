@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="aura-app" content="AURA Dashboard">
+  <meta name="aura-token" content="__AURA_TOKEN__">
+  <title>AURA · Your personal workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="AURA overview"><span class="brand-mark">A</span><span>AURA<small>Personal workspace</small></span></a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav id="navigation"></nav>
+      <div class="sidebar-foot"><span class="status-dot"></span>Private, on your computer<small>Your files and memory stay local.</small></div>
+    </aside>
+    <div class="page">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button" aria-label="Toggle navigation">☰</button>
+        <div><p class="eyebrow">YOUR PERSONAL ASSISTANT</p><h1 id="page-title">Overview</h1></div>
+        <div class="top-actions"><span id="health-badge" class="badge">Checking local AI…</span><button id="stop-task" class="button danger" hidden>Stop task</button><button id="new-task" class="button primary">Ask AURA <span aria-hidden="true">↗</span></button></div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="connection-banner" class="notice warning" role="status" hidden></div>
+        <div id="job-banner" class="notice" role="status" hidden></div>
+        <section id="home" class="view">
+          <div class="hero"><div><span class="badge soft">A LITTLE SPACE TO THINK BIG</span><h2 id="greeting">Your workspace, ready.</h2><p>Turn an idea into a finished task. Bring your notes, plans, and research together.</p><button class="button primary" data-navigate="chat">What can I help with? <span aria-hidden="true">→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core">A</div><span class="orbit-label">Plan · Create · Remember</span></div></div>
+          <div id="stats" class="stats"></div>
+          <div class="section-heading"><h2>A good place to start</h2><p>Choose a shortcut, or describe what you need.</p></div>
+          <div id="quick-actions" class="quick-actions"></div>
+          <div class="two-columns"><article class="card"><div class="card-heading"><h2>On your list</h2><button class="text-button" data-navigate="tasks">See all →</button></div><div id="home-tasks"></div></article><article class="card"><div class="card-heading"><h2>Recent work</h2><button class="text-button" data-navigate="activity">See all →</button></div><div id="home-runs"></div></article></div>
+          <div id="notices" class="notice-list" aria-live="polite"></div>
+        </section>
+        <section id="chat" class="view" hidden>
+          <div class="section-heading"><h2>Think out loud.</h2><p>Ask a question or describe a task. You can review a plan before running it.</p></div>
+          <div class="chat-layout"><div class="card conversation"><div id="messages" role="log" aria-label="Conversation" aria-live="polite"></div><form id="chat-form" class="composer"><label class="sr-only" for="prompt">Message to AURA</label><textarea id="prompt" rows="3" placeholder="Ask a question or describe a task…" maxlength="16000" required></textarea><div class="composer-actions"><span>Enter to send · Shift + Enter for a new line</span><button id="microphone" type="button" class="icon-button" aria-label="Use microphone" title="Record a short voice message">♩</button><button id="preview-task" type="button" class="button secondary">Review plan</button><button class="button primary" type="submit">Send →</button></div></form></div><aside class="card help-card"><span class="eyebrow">TRY SOMETHING SMALL</span><h3>One place to get things done.</h3><button class="suggestion" data-prompt="list tasks">What’s on my task list?</button><button class="suggestion" data-prompt="daily briefing">Give me a daily briefing</button><button class="suggestion" data-prompt="create folder NewProject">Create a project folder</button><button class="suggestion" data-prompt="list windows">Show my open windows</button><p>File changes and desktop actions appear in Activity. AURA asks you to approve actions that need permission.</p></aside></div>
+          <div id="workflow" class="card workflow" hidden></div>
+        </section>
+        <section id="tasks" class="view" hidden>
+          <div class="section-heading"><h2>A clearer day ahead.</h2><p>Keep track of tasks and local calendar events. Export your calendar whenever you need it.</p></div>
+          <div class="two-columns"><article class="card"><div class="card-heading"><h2>Add a task</h2></div><form id="task-form" class="stack"><label>What needs doing?<input name="title" placeholder="Prepare the project report" maxlength="300" required></label><div class="form-row"><label>Due date <span class="optional">optional</span><input name="due" type="date"></label><label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label></div><button class="button primary" type="submit">Add task</button></form></article><article class="card"><div class="card-heading"><h2>Add a calendar event</h2></div><form id="event-form" class="stack"><label>Event name<input name="title" placeholder="Project review" maxlength="300" required></label><div class="form-row"><label>When<input name="start" type="datetime-local" required></label><label>Minutes<input name="duration" type="number" min="1" max="1440" value="60" required></label></div><button class="button secondary" type="submit">Add event</button></form></article></div>
+          <article class="card"><div class="card-heading"><h2>Your tasks</h2><label class="check"><input id="show-completed" type="checkbox"> Show completed</label></div><div id="task-list"></div></article>
+          <article class="card"><div class="card-heading"><div><h2>Local calendar</h2><p class="muted">These events are stored in AURA. Import an export into your preferred calendar.</p></div><button id="export-calendar" class="button secondary">Export calendar</button></div><div id="event-list"></div></article>
+        </section>
+        <section id="files" class="view" hidden>
+          <div class="section-heading"><h2>Everything has a place.</h2><p>Browse your workspace, edit a note, or bring in a file. Existing files are protected.</p></div>
+          <article class="card"><div class="file-toolbar"><div id="breadcrumbs" class="breadcrumbs"></div><div class="toolbar-actions"><button id="new-folder" class="button secondary">New folder</button><button id="new-note" class="button secondary">New note</button><button id="upload-file" class="button primary">Upload file</button><input id="file-picker" type="file" hidden></div></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="file-filter" placeholder="Filter this folder" aria-label="Filter this folder"></label><div id="file-list"></div><div class="card-footer"><span>Uploads up to 5 MB · files stay in your workspace</span><button id="duplicates" class="text-button">Find duplicates</button></div></article>
+          <article id="file-editor" class="card" hidden><div class="card-heading"><h2 id="editor-title">File preview</h2><button id="close-editor" class="icon-button" aria-label="Close file preview">×</button></div><label class="sr-only" for="editor-content">File content</label><textarea id="editor-content" rows="16"></textarea><div class="editor-actions"><p id="editor-hint" class="muted"></p><button id="save-note" class="button primary">Save changes</button></div></article>
+        </section>
+        <section id="research" class="view" hidden>
+          <div class="section-heading"><h2>Start with a better question.</h2><p>Gather sources and create a report with references. Review the evidence before relying on its claims.</p></div>
+          <div class="two-columns"><article class="card"><form id="research-form" class="stack"><label>Research topic<input name="topic" placeholder="Compare industrial robotics manufacturers" maxlength="200" required></label><label>Source URLs <span class="optional">optional</span><textarea name="urls" rows="5" placeholder="Paste up to five links, one per line. Leave empty to discover sources."></textarea></label><label>Save the report as<input name="path" value="research/report.md" required></label><button class="button primary" type="submit">Start research →</button></form></article><article class="card help-card"><span class="eyebrow">HOW IT WORKS</span><h3>Follow the evidence.</h3><ol><li>Discover source links, or use the links you provide.</li><li>Read available pages and retain their references.</li><li>Draft a report with your local AI model.</li><li>Save the report in your workspace.</li></ol><p>You approve web access when requested. Search providers may return broad results or block a query. Providing trusted URLs usually gives better results.</p></article></div>
+        </section>
+        <section id="documents" class="view" hidden>
+          <div class="section-heading"><h2>From notes to something you can share.</h2><p>Create a Word report, PDF, presentation, or spreadsheet from your content.</p></div>
+          <article class="card document-card"><form id="document-form" class="stack"><div class="form-row"><label>Document title<input name="title" placeholder="Project report" maxlength="300" required></label><label>Format<select id="document-format" name="format"><option value="docx">Word document (.docx)</option><option value="pdf">PDF report (.pdf)</option><option value="pptx">PowerPoint (.pptx)</option><option value="xlsx">Excel spreadsheet (.xlsx)</option></select></label></div><label>Content<textarea name="body" rows="9" placeholder="Write or paste the content you want to include." maxlength="100000"></textarea></label><label>Table <span class="optional">optional, CSV</span><textarea name="table" rows="4" placeholder="Feature,Option A,Option B&#10;Cost,Low,Medium" maxlength="30000"></textarea></label><label>Filename<input name="filename" value="project-report" required></label><p class="muted">AURA creates a new file under documents/. Choose a new name if the file already exists.</p><button class="button primary" type="submit">Create document →</button></form></article>
+        </section>
+        <section id="activity" class="view" hidden>
+          <div class="section-heading"><h2>Pick up where you left off.</h2><p>See what ran, inspect its results, or restore a saved file version.</p></div>
+          <article class="card"><div class="card-heading"><h2>Workflow history</h2><button id="refresh-activity" class="text-button">Refresh ↻</button></div><div id="run-list"></div></article><article class="card"><div class="card-heading"><h2>Recoverable file changes</h2></div><div id="checkpoint-list"></div></article>
+        </section>
+        <section id="settings" class="view" hidden>
+          <div class="section-heading"><h2>Make AURA feel like yours.</h2><p>Choose how AURA works on this computer. Changes take effect after the current task ends.</p></div>
+          <article class="card document-card"><form id="settings-form" class="stack"><div class="form-row"><label>Your name<input name="user_name" maxlength="80"></label><label>Local model<input name="ollama_model" placeholder="llama3.2:3b" required></label></div><label>Workspace folder<input name="workspace" required></label><label>Memory and recovery folder<input name="state_dir" required></label><p class="muted">Changing folders does not move your existing files or memory.</p><label class="check"><input name="offline" type="checkbox"> Use local tools only, without AI planning or web access</label><label class="check"><input name="reminders_enabled" type="checkbox"> Show due reminders while AURA is running</label><hr><h3>Voice input</h3><div class="form-row"><label>Speech model<input name="whisper_model" value="base" required></label><label>Language<select name="language"><option value="">Detect automatically</option><option value="en">English</option><option value="hi">Hindi</option></select></label></div><label>Microphone device index <span class="optional">leave blank for default</span><input name="microphone" type="number" min="0"></label><label class="check"><input name="allow_model_download" type="checkbox"> Allow the speech model to download when first used</label><p class="muted">Voice recording starts only when you press the microphone button. Transcription stays local.</p><button class="button primary" type="submit">Save settings</button></form></article>
+          <article class="card"><div class="card-heading"><h2>Connections</h2></div><div class="connection-grid"><div><strong>Local AI</strong><span id="model-connection">Checking…</span></div><div><strong>Calendar</strong><span>Local events and file export</span></div><div><strong>Email & messaging</strong><span>Account setup required</span></div><div><strong>Smart home</strong><span>Device setup required</span></div></div><p class="muted">Cloud accounts and IoT devices are not connected by this dashboard.</p></article>
+        </section>
+      </main>
+      <footer class="page-footer"><span>AURA · Adaptive Unified Research Assistant</span><span>Thoughtful tools. Your control.</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="approval-dialog"><div class="dialog-top"><span class="badge soft">YOUR APPROVAL</span><h2 id="approval-title">Review this action</h2><p>AURA is ready for the next step. Check the details before continuing.</p></div><div id="approval-details" class="approval-details"></div><div class="dialog-actions"><button id="deny-action" class="button secondary">Decline</button><button id="approve-action" class="button primary">Approve action</button></div></dialog>
+  <dialog id="form-dialog"><form id="small-form" class="stack"><h2 id="small-title">New folder</h2><label id="small-label">Name<input id="small-input" required></label><div class="dialog-actions"><button id="small-cancel" type="button" class="button secondary">Cancel</button><button type="submit" class="button primary">Create</button></div></form></dialog>
+</body>
+</html>

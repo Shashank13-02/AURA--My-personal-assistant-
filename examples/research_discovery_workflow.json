@@ -1,0 +1,9 @@
+{
+  "goal": "Discover sources, collect readable evidence, and write a cited research report",
+  "steps": [
+    {"id": "discover", "tool": "research.search", "arguments": {"query": "industrial robotics manufacturers", "limit": 5}},
+    {"id": "collect", "tool": "research.collect", "arguments": {"urls": {"$ref": "discover.urls"}}},
+    {"id": "report", "tool": "research.summarize", "arguments": {"topic": "Compare industrial robotics manufacturers using retrieved evidence; identify missing information", "sources": {"$ref": "collect.sources"}}},
+    {"id": "save", "tool": "files.write", "arguments": {"path": "research/robotics-report.md", "content": {"$ref": "report.content"}}}
+  ]
+}

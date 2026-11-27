@@ -1,0 +1,9 @@
+{
+  "goal": "Create a project folder, save notes, read them back and remember the project",
+  "steps": [
+    {"id": "folder", "tool": "files.mkdir", "arguments": {"path": "Hackathon"}},
+    {"id": "notes", "tool": "files.write", "arguments": {"path": "Hackathon/notes.md", "content": "# Hackathon\n\nCompare five existing solutions and prepare a sourced report.\n"}},
+    {"id": "verify", "tool": "files.read", "arguments": {"path": "Hackathon/notes.md"}},
+    {"id": "remember", "tool": "memory.remember", "arguments": {"key": "Hackathon", "content": {"$ref": "verify.content"}}}
+  ]
+}

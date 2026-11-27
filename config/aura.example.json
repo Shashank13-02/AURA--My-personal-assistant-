@@ -1,0 +1,17 @@
+{
+  "workspace": "../workspace",
+  "state_dir": "../.aura",
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_model": "llama3.2:3b",
+  "request_timeout": 180,
+  "max_steps": 12,
+  "offline": false,
+  "microphone": null,
+  "whisper_model": "base",
+  "language": null,
+  "record_seconds": 8,
+  "voice_id": null,
+  "allow_model_download": false,
+  "user_name": "",
+  "reminders_enabled": false
+}

@@ -1,0 +1,8 @@
+{
+  "goal": "Create a report from an explicitly supplied web source",
+  "steps": [
+    {"id": "sources", "tool": "research.collect", "arguments": {"urls": ["https://example.com"]}},
+    {"id": "report", "tool": "research.summarize", "arguments": {"topic": "What this example website says", "sources": {"$ref": "sources.sources"}}},
+    {"id": "save", "tool": "files.write", "arguments": {"path": "research/example-report.md", "content": {"$ref": "report.content"}}}
+  ]
+}

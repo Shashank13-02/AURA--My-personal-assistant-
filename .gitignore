@@ -1,0 +1,14 @@
+.venv/
+.venv-aura/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.aura/
+workspace/
+aura.local.json
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/

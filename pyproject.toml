@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-personal-agent"
+version = "0.2.0"
+description = "Local-first personal assistant with validated tools and persistent memory"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+desktop = ["psutil>=5.9,<8", "PyAutoGUI>=0.9.54,<1", "Pillow>=10,<13"]
+voice = ["faster-whisper>=1.0,<2", "numpy>=1.26,<3", "sounddevice>=0.4.6,<1", "pyttsx3>=2.90,<3"]
+dev = ["ruff>=0.9,<1"]
+research = ["truststore>=0.10,<1"]
+documents = ["python-docx>=1.1,<2", "python-pptx>=1.0,<2", "openpyxl>=3.1,<4", "pypdf>=5,<7", "reportlab>=4,<5"]
+
+[tool.setuptools.package-data]
+aura = ["web/*"]
+
+[project.scripts]
+aura = "aura.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aura*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
